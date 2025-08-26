@@ -2,6 +2,11 @@ import { Schema, model } from 'mongoose';
 
 
 const botSchema = new Schema({
+        conversation: {
+            type: Schema.Types.ObjectId,
+            ref: 'Conversation',
+            index: true
+        },
         text: {
             type: String,
             required: true
