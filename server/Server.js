@@ -1,4 +1,5 @@
 import express from 'express'
+import chatbotRoutes from '../routes/chatbot.routes.js'
 
 export class Server {
     constructor({ port = 3000 } = {}) {
@@ -16,9 +17,12 @@ export class Server {
 
     _routes() {
         // Define tus rutas aquí
-        this.app.get('/health', (req, res) => {
+        /* this.app.get('/bot', (req, res) => {
             res.json({ ok: true })
-        })
+        }) */
+
+         // Montar rutas del chatbot
+        this.app.use('/bot', chatbotRoutes)
     }
 
     start() {
