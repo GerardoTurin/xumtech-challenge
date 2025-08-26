@@ -1,27 +1,13 @@
-import express from 'express'
 import dotenv from 'dotenv'
-import mongoose from 'mongoose'
+import { connectDB } from './config/db.js'
+import { Server } from './server/Server.js'
 
-
-const app = express()
 dotenv.config()
 
-
-
-// Middlewares
 // Conexión a la base de datos
-mongoose.connect(process.env.MONGODB_URI)
-.then(() => console.log('Base de datos conectada'))
-.catch(err => console.error('Error al conectar a la base de datos', err))
+await connectDB(process.env.MONGODB_URI)
 
-
-
-
-
+// Inicializar y arrancar el servidor
 const port = process.env.PORT || 3000
-
-
-
-app.listen(port, () => {
-    console.log(`App corriendo en el puerto: ${port}`)
-})
+const server = new Server({ port })
+server.start()
