@@ -1,0 +1,15 @@
+
+
+
+services:
+
+  db:
+    image: mongo:5
+    container_name: xumtech-mongo
+    restart: always
+    environment:
+      MONGODB_DATABASE: chatbot-db
+    ports:
+      - '27017:27017'
+    volumes:
+      - ./mongo:/data/db
