@@ -51,7 +51,7 @@ class ChatbotController {
             const trimmed = history.slice(-limit);
 
             const aiRequest = [
-                { role: 'system', content: 'Eres un asistente útil.' },
+                { role: 'system', content: 'Ponte en rol de un asistente.' },
                 ...trimmed.map(({ role, content }) => ({ role, content })),
                 { role: 'user', content: message }
             ]
