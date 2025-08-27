@@ -22,7 +22,8 @@ class ChatbotController {
                 conversation = await conversationModel.findById(conversationId)
             }
             if (!conversation) {
-                conversation = await conversationModel.create({ title: 'Nueva conversación' })
+                let numConversations = await conversationModel.countDocuments();    // Se cuenta cuántas conversaciones hay.
+                conversation = await conversationModel.create({ title: `Nueva conversación #${numConversations + 1}` })
             }
 
             // 1) Guardar mensaje del usuario
