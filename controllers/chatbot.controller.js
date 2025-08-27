@@ -32,9 +32,26 @@ class ChatbotController {
                 text: message
             });
 
-            // 2) Construir historial mínimo y llamar a IA
+            // 2) Construir historial de conversación y llamar a IA
+            // Obtener mensajes previos de la conversación
+            const [userMsgs, botMsgs] = await Promise.all([
+                userModel.find({ conversation: conversation._id }).sort({ timestamp: 1 }).lean(),
+                botModel.find({ conversation: conversation._id }).sort({ timestamp: 1 }).lean()
+            ])
+
+            // Unificar en formato { role, content, ts }
+            const history = [
+                ...userMsgs.map(m => ({ role: 'user', content: m.text, ts: m.timestamp })),
+                ...botMsgs.map(m => ({ role: 'assistant', content: m.text, ts: m.timestamp }))
+            ].sort((a, b) => new Date(a.ts) - new Date(b.ts))
+
+            // Limitar historial para evitar contextos muy grandes
+            const limit = 20;
+            const trimmed = history.slice(-limit);
+
             const aiInput = [
                 { role: 'system', content: 'Eres un asistente útil.' },
+                ...trimmed.map(({ role, content }) => ({ role, content })),
                 { role: 'user', content: message }
             ]
             const aiText = await generateAIResponse(aiInput)
