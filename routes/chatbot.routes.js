@@ -10,6 +10,7 @@ class ChatBotRoutes {
 
     _routes() {
         this.router.post('/message', chatbotController.message);
+        this.router.get('/conversations/:id', chatbotController.getConversationById);
     }
 
 }

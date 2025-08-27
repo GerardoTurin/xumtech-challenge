@@ -84,6 +84,50 @@ class ChatbotController {
 
         }
     }
+
+
+
+
+
+
+
+    // Nuevo: Obtener conversación por ID (último mensaje de usuario y bot)
+    getConversationById = async (req, res) => {
+        try {
+            const { id } = req.params;
+
+            if (!id) {
+                return res.status(400).json({ error: '"id" No existe.' });
+            }
+
+            const conversation = await conversationModel.findById(id).lean();
+            if (!conversation) {
+                return res.status(404).json({ error: 'Conversación no encontrada.' });
+            }
+
+            // Obtenemos el último mensaje del usuario y del bot
+            const [lastUser, lastBot] = await Promise.all([
+                userModel.findOne({ conversation: id }).sort({ timestamp: -1, _id: -1 }).lean(),
+                botModel.findOne({ conversation: id }).sort({ timestamp: -1, _id: -1 }).lean()
+            ]);
+
+
+            // Formateamos la respuesta
+            return res.status(200).json({
+                conversationId: conversation._id,
+                user: lastUser
+                    ? { id: lastUser._id, text: lastUser.text, timestamp: lastUser.timestamp }
+                    : null,
+                bot: lastBot
+                    ? { id: lastBot._id, text: lastBot.text, timestamp: lastBot.timestamp }
+                    : null
+            });
+            
+        } catch (error) {
+            console.error('Error al obtener la conversación:', error);
+            return res.status(500).json({ error: 'Error interno del servidor' });
+        }
+    }
 }
 
 export default new ChatbotController();
