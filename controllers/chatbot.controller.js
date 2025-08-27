@@ -50,17 +50,17 @@ class ChatbotController {
             const limit = 20;
             const trimmed = history.slice(-limit);
 
-            const aiInput = [
+            const aiRequest = [
                 { role: 'system', content: 'Eres un asistente útil.' },
                 ...trimmed.map(({ role, content }) => ({ role, content })),
                 { role: 'user', content: message }
             ]
-            const aiText = await generateAIResponse(aiInput)
+            const aiResp = await generateAIResponse(aiRequest)
 
             // 3) Guardar respuesta del bot
             const botMessage = await botModel.create({
                 conversation: conversation._id,
-                text: aiText
+                text: aiResp
             })
 
             // 4) Responder al cliente
