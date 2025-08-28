@@ -37,8 +37,8 @@ Notas:
 1. Clonar el repositorio
 
 ```powershell
-git clone <URL-del-repo>
-cd <carpeta-del-repo>/backend
+git clone https://github.com/GerardoTurin/xumtech-challenge.git
+cd /backend
 ```
 
 1. Instalar dependencias
@@ -66,10 +66,4 @@ docker compose ps
 
 ```powershell
 npm run dev
-```
-
-- Producción:
-
-```powershell
-npm start
 ```
