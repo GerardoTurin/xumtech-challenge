@@ -38,7 +38,6 @@ Notas:
 
 ```powershell
 git clone https://github.com/GerardoTurin/xumtech-challenge.git
-cd /backend
 ```
 
 1. Instalar dependencias
